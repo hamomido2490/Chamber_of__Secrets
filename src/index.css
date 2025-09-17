@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dark-blue: #0A0321;
+  --magic-blue: #2A2356;
+  --gold: #FFD700;
+}
+
+html[dir="rtl"] {
+  font-family: 'Cairo', sans-serif;
+}
+
+html[dir="ltr"] {
+  font-family: 'Cinzel Decorative', serif;
+}
+
+body {
+  background-color: var(--dark-blue);
+  color: white;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* تأثيرات إضافية */
+.magic-glow {
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+.crystal-bg {
+  background: radial-gradient(circle at center, var(--magic-blue) 0%, var(--dark-blue) 100%);
+}
+
+/* دخان متحرك للخلفية */
+.smoke-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url('/public/smoke.png') center/cover repeat;
+  opacity: 0.18;
+  animation: smoke-move 30s linear infinite alternate;
+}
+
+@keyframes smoke-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 100px 60px; }
+}
+
+/* باب حجري سحري */
+.magic-door {
+  width: 180px;
+  height: 260px;
+  background: linear-gradient(135deg, #232323 60%, #FFD700 100%);
+  border: 6px solid #FFD700;
+  border-radius: 30px 30px 80px 80px;
+  box-shadow: 0 0 40px #FFD70055, 0 0 0 8px #2A2356;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+.magic-door:hover {
+  box-shadow: 0 0 80px #FFD700cc, 0 0 0 12px #2A2356;
+  transform: scale(1.04) rotate(-2deg);
+}
